@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <title>Chaves SJ Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F1D382',
+                            dark: '#996515',
+                        },
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --black: #000000; }
+        body {
+            background-color: var(--black);
+            color: #FFFFFF;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        #emergency-loader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: black;
+            z-index: 9999;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid #D4AF37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-card-border {
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            background: linear-gradient(180deg, rgba(25, 25, 25, 0.4) 0%, rgba(10, 10, 10, 0.8) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA771C 100%);
+            color: black;
+            font-weight: 800;
+        }
+        .glass-premium {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(25px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Ajustado para ser menos agressivo no espaço */
+        .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+        .h-viewport { height: 100dvh; }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.475.0?external=react",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.48.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="emergency-loader">
+        <div class="spinner"></div>
+        <div style="margin-top: 20px; color: #D4AF37; font-size: 10px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase;">Chaves SJ</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+    <script>
+        // Remover loader assim que o React montar
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('emergency-loader');
+                if (loader && window.reactMounted) {
+                    loader.style.display = 'none';
+                }
+            }, 500);
+        });
+        // Capturar erros globais para debug no Vercel
+        window.onerror = function(msg, url, line) {
+            console.error('Erro detectado:', msg, 'em', url, 'linha:', line);
+            const loader = document.getElementById('emergency-loader');
+            if (loader) {
+                loader.innerHTML = '<div style="color: red; padding: 20px; text-align: center; font-size: 12px;">FALHA NO SISTEMA: ' + msg + '<br><br>Verifica a consola do browser.</div>';
+            }
+        };
+    </script>
+</body>
+</html>
